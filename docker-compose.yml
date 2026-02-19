@@ -1,0 +1,14 @@
+services:
+  translator:
+    build: .
+    volumes:
+      - ./input:/app/input
+      - ./output:/app/output
+    environment:
+      - TRANSLATOR_ENDPOINT=${TRANSLATOR_ENDPOINT}
+      - TRANSLATOR_KEY=${TRANSLATOR_KEY}
+      - TRANSLATOR_REGION=${TRANSLATOR_REGION}
+      - INPUT_FILE=input/document.docx
+      - OUTPUT_FILE=output/document_translated.docx
+      - SOURCE_LANGUAGE=${SOURCE_LANGUAGE:-en}
+      - TARGET_LANGUAGE=${TARGET_LANGUAGE:-pt}
